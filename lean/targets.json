@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-224839-490A-DivisibilityOfInfinitelyManyReversedDecimalMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Characterize the positive integers $n$ for which there are infinitely many positive integers $k$ satisfying $n \\mid \\operatorname{rev}_{10}(kn)$.",
+          "title": "Divisibility of Infinitely Many Reversed Decimal Multiples",
+          "value": "The classification gives a divisibility criterion for when a positive integer divides the decimal reversals of infinitely many of its multiples."
+        },
+        "zh": {
+          "statement": "求出使得 $n \\mid \\operatorname{rev}_{10}(kn)$ 对无穷多个正整数 $k$ 成立的所有正整数 $n$。",
+          "title": "无穷多个十进制倍数逆序值的整除性",
+          "value": "这项刻画给出一个整除判据，用来判断正整数能否整除其无穷多个正倍数的十进制逆序值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohamed Ayad",
+          "Rachid Bouchenna"
+        ],
+        "locator": "Section 4.2, “Weakening the Property in the Decimal Expansion,” printed page 9, paragraph immediately before Proposition 6.",
+        "path": "README.md",
+        "prior_credit": "Mohamed Ayad and Rachid Bouchenna posed the question in Section 4.2. They credit R. Webster and G. Williams with the earlier question about reversals of all decimal multiples.",
+        "revision": "65d79a167cca0ae1fc52b2ba206b498b4ff7402c",
+        "sha256": "e2059de85f03ceefc985a3aa7b093f9b305789b1e75323c5105916f02553275e"
+      },
+      "state": "preparing",
+      "target_digest": "dbeb1247b753f99ab8a01058a80b9611532292cfb57cebda326e93b5379de32d"
+    }
+  }
 }
