@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero is outside the divisor domain and the multiplier domain. For a positive divisor divisible by ten the leading digit of any positive multiple is nonzero, so its reversal has nonzero units digit and cannot be divisible by that divisor.",
+      "clause": "decimal-infinitude-classification",
+      "conclusion": "The forward direction forces the divisor to be indivisible by ten from the infinitude property. The reverse direction requires unbounded witnesses for every positive integer indivisible by ten, including cases that share a prime factor with ten.",
+      "definitions": "The qualified multiple is obtained by multiplying the witness by the divisor. The divisor must divide the resulting reversed integer, with the original product as the input to decimal reversal.",
+      "dependencies": "The frozen biconditional is a proposition over Mathlib natural arithmetic and digit operations. Proposition 6 gives a conditional result and the linked Trureturing theorem handles the separate all-multiples question.",
+      "hypotheses": "Positivity is the outer restriction on the divisor, and the strict lower bound guarantees positivity of each multiplier. Divisibility by ten is used in the proposed answer, outside the hypotheses of the classification.",
+      "nonvacuity": "For divisor one every positive multiplier qualifies. For divisor seven, Proposition 6 supplies infinitely many qualifying multiples, while the reversal of fourteen is forty-one and fails divisibility by seven.",
+      "quantifiers": "The universal quantifier covers every positive natural divisor. For each natural bound there must be a multiplier strictly above it. An infinite subset of the naturals is unbounded, and distinct multipliers give distinct multiples because the divisor is positive.",
+      "scope_and_credit": "The decimal infinitude question was asked by Mohamed Ayad and Rachid Bouchenna in the paragraph before Proposition 6. The ten-divisibility criterion is the formal target’s proposed answer. The published question is recorded with its original open status.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trailing zeros of the input give leading zeros in the reversed writing and therefore do not change its integer value. For example, the decimal reversal of one hundred twenty is twenty-one.",
+      "clause": "decimal-integer-reversal",
+      "conclusion": "The expression returns the numerical value of the reversed decimal digits rather than a fixed-width word. The asserted divisibility is by the original positive divisor and applies to that numerical value.",
+      "definitions": "Mathlib lists the decimal digits with the least significant digit first. Reversing that list and evaluating it as a least-significant-first numeral implements Definition 1 and returns a natural number.",
+      "dependencies": "The required operation is supplied by the natural-number digits and digit evaluation API in Mathlib. The frozen target contains no declared assumption about that operation and imports no upstream solution.",
+      "hypotheses": "The decimal base is fixed at ten, and positivity of both factors makes the argument positive. Standard digits are used rather than digit strings with arbitrary padding.",
+      "nonvacuity": "The base and ordering distinguish reversal from the identity. For example, fourteen reverses to forty-one, whereas a one-digit positive input and any decimal palindrome retain their values.",
+      "quantifiers": "The source defines reversal for each positive integer. In this target its only arguments are products of a positive divisor and a multiplier strictly exceeding a natural bound.",
+      "scope_and_credit": "The convention follows Definition 1 on printed page 1 of the Ayad and Bouchenna paper. Definition 2 names reverse divisors and is only used in one of the paper’s sufficient cases, so its nonpalindrome condition does not restrict this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "323976c2ebf642ebd3f5075fb7acac54819b7e5eac5ab2a9a1473858ffc30966",
+  "repository": "lean4human/L4H-20261210-224839-490A-DivisibilityOfInfinitelyManyReversedDecimalMultiples",
+  "reviewer_operation": "site-review-dwp8NFok8SHTOvD-p8z6n00CJPuZYy6ToYIO-aZpBqU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paragraph before Proposition 6 on printed page 9 asks for the full decimal classification, and Definition 1 on printed page 1 supplies the reversal convention. The two anchors cover positivity, decimal integer reversal and the infinitely many qualified multiples. The frozen biconditional encodes the import’s candidate answer in both directions. The paper leaves that answer open and Proposition 6 supplies a conditional partial result. The separate arbitrary-base question in Section 4.1 imposes a universal multiple condition.",
+  "source_digest": "e2059de85f03ceefc985a3aa7b093f9b305789b1e75323c5105916f02553275e",
+  "target_id": "proposition"
+}

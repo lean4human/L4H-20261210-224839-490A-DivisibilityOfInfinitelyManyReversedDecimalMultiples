@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Characterize the positive integers $n$ for which there are infinitely many positive integers $k$ satisfying $n \\mid \\operatorname{rev}_{10}(kn)$.",
+      "id": "decimal-infinitude-classification",
+      "lean_fragment": "∀ n : ℕ, 0 < n →\n    ((∀ bound : ℕ, ∃ k : ℕ,\n        bound < k ∧ n ∣ Nat.ofDigits 10 (Nat.digits 10 (k * n)).reverse) ↔\n      ¬ (10 ∣ n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $m$, write $\\operatorname{rev}_{10}(m)$ for the integer obtained by reversing the digits of its standard decimal expansion. Read the reversed digits as an integer, discarding any leading zeros.",
+      "id": "decimal-integer-reversal",
+      "lean_fragment": "Nat.ofDigits 10 (Nat.digits 10 (k * n)).reverse",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65d79a167cca0ae1fc52b2ba206b498b4ff7402c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target turns the classification question into a single claim. It asks whether a positive integer divides the reversals of infinitely many of its positive multiples exactly when it is not divisible by ten.",
+      "credit": "Mohamed Ayad and Rachid Bouchenna posed the decimal infinitude question in Section 4.2. They credit R. Webster and G. Williams with the earlier question about every positive decimal multiple.",
+      "motivation": "Dividing the reversal of every multiple is much more restrictive than dividing the reversals of infinitely many multiples. The weaker decimal condition asks where that difference comes from.",
+      "statement": "Characterize the positive integers $n$ for which there are infinitely many positive integers $k$ satisfying $n \\mid \\operatorname{rev}_{10}(kn)$.",
+      "title": "Divisibility of Infinitely Many Reversed Decimal Multiples"
+    },
+    "zh": {
+      "contribution": "Lean 目标将刻画写为一个双向命题。正整数能整除其无穷多个正倍数的十进制逆序值，当且仅当十不整除这个正整数。",
+      "credit": "穆罕默德·阿亚德与拉希德·布谢纳在论文第 4.2 节提出十进制下的无穷多个倍数问题。论文把更早的每个十进制正倍数问题归功于 R. Webster 和 G. Williams。",
+      "motivation": "正整数整除每个正倍数的十进制逆序值是很强的要求。把每个改为无穷多个之后，哪些正整数满足条件便成为一个独立的刻画问题。",
+      "statement": "求出使得 $n \\mid \\operatorname{rev}_{10}(kn)$ 对无穷多个正整数 $k$ 成立的所有正整数 $n$。",
+      "title": "无穷多个十进制倍数逆序值的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224839-490A-DivisibilityOfInfinitelyManyReversedDecimalMultiples",
+  "review_scope": {
+    "boundary_cases": "Zero is excluded for the input divisor and cannot satisfy the strict bound for a multiplier. One admits every positive multiplier. A positive input ending in zero reverses to an integer whose leading zeros are discarded, and ten itself does not divide any positive decimal reversal.",
+    "correspondence": {
+      "conclusion": "The target requires both directions of the proposed classification by nondivisibility by ten. This is the candidate answer encoded by the import, while the paper poses the classification question without an explicit answer.",
+      "correspondence": "A set of natural numbers is infinite exactly when it is unbounded. For a fixed positive integer, multiplication by it is injective on positive multipliers, so the quantified witnesses represent distinct positive multiples.",
+      "definitions": "Definition 1 on printed page 1 reverses the ordinary decimal digit string and reads the resulting integer. The Lean expression uses the reversed list of digits and evaluates it in base ten.",
+      "hypotheses": "The classified integer is positive. Each witness is a natural number greater than a natural bound and is therefore positive. The original question places no coprimality or palindrome hypothesis on the classified integer.",
+      "reviewer": "site-review-dwp8NFok8SHTOvD-p8z6n00CJPuZYy6ToYIO-aZpBqU",
+      "scope": "The target addresses the unnumbered question before Proposition 6. Proposition 6 is a conditional partial result. Section 4.1 Problem 1 concerns all positive multiples in an arbitrary base and has a separate problem ID.",
+      "source_statement": "Ayad and Bouchenna ask in Section 4.2 on printed page 9 for all positive integers that divide the decimal reversals of infinitely many of their positive multiples."
+    },
+    "dependencies": "The frozen file imports Mathlib natural-number digit lemmas for its definitions and depends on no Trureturing declaration. The original paper provides the definition and the conditional Proposition 6.",
+    "domains": "The target ranges over positive natural numbers viewed as positive integers and fixes the base at ten. Each reversal is of the positive product of the multiplier and the classified integer.",
+    "nonvacuity": "At one the left side holds for all positive multipliers. At ten it fails because the units digit after reversal is the first digit of the original positive number. The candidate includes even numbers that are not divisible by ten.",
+    "preparer": "site-publication-65d79a167cca0ae1fc52b2ba206b498b4ff7402c",
+    "reviewer": "site-review-dwp8NFok8SHTOvD-p8z6n00CJPuZYy6ToYIO-aZpBqU",
+    "source_sha256": "e2059de85f03ceefc985a3aa7b093f9b305789b1e75323c5105916f02553275e",
+    "target_digest": "dbeb1247b753f99ab8a01058a80b9611532292cfb57cebda326e93b5379de32d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohamed Ayad",
+      "Rachid Bouchenna"
+    ],
+    "locator": "Section 4.2, “Weakening the Property in the Decimal Expansion,” printed page 9, paragraph immediately before Proposition 6.",
+    "path": "README.md",
+    "prior_credit": "Mohamed Ayad and Rachid Bouchenna posed the question in Section 4.2. They credit R. Webster and G. Williams with the earlier question about reversals of all decimal multiples.",
+    "revision": "65d79a167cca0ae1fc52b2ba206b498b4ff7402c",
+    "sha256": "e2059de85f03ceefc985a3aa7b093f9b305789b1e75323c5105916f02553275e"
+  },
+  "source_digest": "e2059de85f03ceefc985a3aa7b093f9b305789b1e75323c5105916f02553275e",
+  "sources": {
+    "README.md": {
+      "sha256": "e2059de85f03ceefc985a3aa7b093f9b305789b1e75323c5105916f02553275e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Lemmas\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    ((∀ bound : ℕ, ∃ k : ℕ,\n        bound < k ∧ n ∣ Nat.ofDigits 10 (Nat.digits 10 (k * n)).reverse) ↔\n      ¬ (10 ∣ n))\n",
+    "state": "preparing",
+    "target_digest": "dbeb1247b753f99ab8a01058a80b9611532292cfb57cebda326e93b5379de32d"
+  },
+  "target_id": "proposition"
+}
