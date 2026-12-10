@@ -1,3 +1,19 @@
+# Divisibility of Infinitely Many Reversed Decimal Multiples
+
+## Original statement
+
+Characterize the positive integers $n$ for which there are infinitely many positive integers $k$ satisfying $n \mid \operatorname{rev}_{10}(kn)$.
+
+## Source or original work
+
+Mohamed Ayad and Rachid Bouchenna, Which Integer Divides the Reverse of Any of Its Multiples? INTEGERS 25 (2025), article A37. Section 4.2, printed pages 9–10, with the question on page 9.
+
+## Definitions and assumptions
+
+For a positive integer $m$, write $\operatorname{rev}_{10}(m)$ for the integer obtained by reversing the digits of its standard decimal expansion. Read the reversed digits as an integer, discarding any leading zeros.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
