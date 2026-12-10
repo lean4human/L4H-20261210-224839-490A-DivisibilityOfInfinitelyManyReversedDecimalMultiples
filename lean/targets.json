@@ -24,6 +24,30 @@
           "value": "这项刻画给出一个整除判据，用来判断正整数能否整除其无穷多个正倍数的十进制逆序值。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is excluded for the input divisor and cannot satisfy the strict bound for a multiplier. One admits every positive multiplier. A positive input ending in zero reverses to an integer whose leading zeros are discarded, and ten itself does not divide any positive decimal reversal.",
+        "correspondence": {
+          "conclusion": "The target requires both directions of the proposed classification by nondivisibility by ten. This is the candidate answer encoded by the import, while the paper poses the classification question without an explicit answer.",
+          "correspondence": "A set of natural numbers is infinite exactly when it is unbounded. For a fixed positive integer, multiplication by it is injective on positive multipliers, so the quantified witnesses represent distinct positive multiples.",
+          "definitions": "Definition 1 on printed page 1 reverses the ordinary decimal digit string and reads the resulting integer. The Lean expression uses the reversed list of digits and evaluates it in base ten.",
+          "hypotheses": "The classified integer is positive. Each witness is a natural number greater than a natural bound and is therefore positive. The original question places no coprimality or palindrome hypothesis on the classified integer.",
+          "reviewer": "site-review-dwp8NFok8SHTOvD-p8z6n00CJPuZYy6ToYIO-aZpBqU",
+          "scope": "The target addresses the unnumbered question before Proposition 6. Proposition 6 is a conditional partial result. Section 4.1 Problem 1 concerns all positive multiples in an arbitrary base and has a separate problem ID.",
+          "source_statement": "Ayad and Bouchenna ask in Section 4.2 on printed page 9 for all positive integers that divide the decimal reversals of infinitely many of their positive multiples."
+        },
+        "dependencies": "The frozen file imports Mathlib natural-number digit lemmas for its definitions and depends on no Trureturing declaration. The original paper provides the definition and the conditional Proposition 6.",
+        "domains": "The target ranges over positive natural numbers viewed as positive integers and fixes the base at ten. Each reversal is of the positive product of the multiplier and the classified integer.",
+        "evidence": {
+          "audit_sha256": "7af7e0249aca1de82ce1c9374526e5efce26cce4caf1c7d6e303867e0bbbb392",
+          "owner_pull_request": 1,
+          "proposal_sha256": "323976c2ebf642ebd3f5075fb7acac54819b7e5eac5ab2a9a1473858ffc30966"
+        },
+        "nonvacuity": "At one the left side holds for all positive multipliers. At ten it fails because the units digit after reversal is the first digit of the original positive number. The candidate includes even numbers that are not divisible by ten.",
+        "preparer": "site-publication-65d79a167cca0ae1fc52b2ba206b498b4ff7402c",
+        "reviewer": "site-review-dwp8NFok8SHTOvD-p8z6n00CJPuZYy6ToYIO-aZpBqU",
+        "source_sha256": "e2059de85f03ceefc985a3aa7b093f9b305789b1e75323c5105916f02553275e",
+        "target_digest": "dbeb1247b753f99ab8a01058a80b9611532292cfb57cebda326e93b5379de32d"
+      },
       "source": {
         "authors": [
           "Mohamed Ayad",
@@ -35,7 +59,7 @@
         "revision": "65d79a167cca0ae1fc52b2ba206b498b4ff7402c",
         "sha256": "e2059de85f03ceefc985a3aa7b093f9b305789b1e75323c5105916f02553275e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dbeb1247b753f99ab8a01058a80b9611532292cfb57cebda326e93b5379de32d"
     }
   }
