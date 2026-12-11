@@ -50,7 +50,7 @@ private lemma reverse_multiple_of_palindrome (n bound : ℕ)
     (hn : 0 < n) (hnd : ¬ 10 ∣ n) :
     ∃ k : ℕ, bound < k ∧ n ∣ Nat.ofDigits 10 (Nat.digits 10 (k * n)).reverse := by
   obtain ⟨start, period, hp, hperiod⟩ := eventual_pow_period n hn.ne'
-  -- Use the digits of n as the low end of the block and their mirror as the high end.
+  -- Place the digits of n in the least significant positions and mirror them above the zeros.
   let w := Nat.digits 10 n
   let blocks := start + 2 * w.length + bound * n + 1
   let width := period * blocks
